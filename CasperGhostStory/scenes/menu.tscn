@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dxnppwc6wt8gy"]
+
+[ext_resource type="Script" uid="uid://nwnwcjfige60" path="res://scenes/start.gd" id="1_yqeox"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vsb4k"]
+font_size = 38
+
+[node name="menu" type="VBoxContainer" unique_id=1909402372]
+z_index = 11
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 971.54736
+offset_bottom = 546.49536
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.025, 0.025)
+script = ExtResource("1_yqeox")
+
+[node name="Label" type="Label" parent="." unique_id=1717866692]
+layout_mode = 2
+text = "Casper the lost body"
+label_settings = SubResource("LabelSettings_vsb4k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="play" type="Button" parent="." unique_id=1284874573]
+layout_mode = 2
+theme_override_font_sizes/font_size = 65
+text = "PLAY"
+icon_alignment = 1
+
+[node name="delete" type="Button" parent="." unique_id=2001064840]
+layout_mode = 2
+theme_override_font_sizes/font_size = 65
+text = "Delete Data"
+icon_alignment = 1
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="delete" to="." method="_on_delete_pressed"]

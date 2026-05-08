@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c26dh5ef2cx31"
+path="res://.godot/imported/halloween chill.mp3-bd34ac61cf871b331f8b1aea51de943f.mp3str"
+
+[deps]
+
+source_file="res://audio/halloween chill.mp3"
+dest_files=["res://.godot/imported/halloween chill.mp3-bd34ac61cf871b331f8b1aea51de943f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

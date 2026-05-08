@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://fdk6v1cio0jx"]
+
+[ext_resource type="Texture2D" uid="uid://c3r7wb0gpn2mt" path="res://icon.svg" id="2_wosh7"]
+
+[sub_resource type="Shader" id="Shader_1tsdv"]
+code = "shader_type sky;
+
+uniform vec3 sky_color : source_color;
+uniform sampler2D cloudy;
+uniform vec2 wind = vec2(2.3,3.3);
+	
+void sky(){
+	vec2 direction = (TIME*wind)*0.03;
+	vec3 clouds = texture(cloudy,SKY_COORDS).rgb;
+	vec3 final_color = mix(sky_color,clouds,0.8);
+	
+	COLOR = sky_color;
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wosh7"]
+shader = SubResource("Shader_1tsdv")
+shader_parameter/sky_color = Color(0.1871857, 0.50856733, 0.67950463, 1)
+shader_parameter/cloudy = ExtResource("2_wosh7")
+shader_parameter/wind = Vector2(2.3, 3.3)
+
+[sub_resource type="Sky" id="Sky_2wgqo"]
+sky_material = SubResource("ShaderMaterial_wosh7")
+
+[sub_resource type="Environment" id="Environment_5usn2"]
+background_mode = 2
+sky = SubResource("Sky_2wgqo")
+
+[node name="Node3D" type="Node3D" unique_id=254923981]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1168572321]
+environment = SubResource("Environment_5usn2")
